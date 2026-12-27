@@ -1,208 +1,372 @@
-* {
-  box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Памятка школьнику — ситуации и помощь</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.55;
-}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f2f5f4;
+      color: #1c2624;
+      line-height: 1.55;
+      padding: 16px;
+    }
 
-.wrap {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 20px 16px 48px;
-}
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
 
-header {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 24px 22px;
-  margin-bottom: 16px;
-}
+    .hero {
+      background: linear-gradient(135deg, #2b6f65, #1e524b);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 14px;
+    }
 
-.badge {
-  display: inline-block;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
-  font-size: 13px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 10px;
-}
+    .hero-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
 
-h1 {
-  margin: 0 0 8px;
-  font-size: 26px;
-  line-height: 1.25;
-}
+    .hero h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
 
-.lead {
-  margin: 0;
-  color: var(--muted);
-  font-size: 15px;
-}
+    .hero p {
+      font-size: 15px;
+      opacity: 0.95;
+    }
 
-.tabs {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
 
-.tab-btn {
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--text);
-  padding: 9px 14px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
+    .tab-btn {
+      background: #ffffff;
+      border: 1px solid #d5e0dd;
+      color: #1c2624;
+      padding: 11px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-.tab-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
+    .tab-btn.active {
+      background: #2b6f65;
+      border-color: #2b6f65;
+      color: #ffffff;
+    }
 
-section.card {
-  display: none;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 22px;
-  margin-bottom: 14px;
-}
+    .panel {
+      display: none;
+    }
 
-section.card.active {
-  display: block;
-}
+    .panel.active {
+      display: block;
+    }
 
-h2 {
-  margin: 0 0 12px;
-  font-size: 19px;
-}
+    .card {
+      background: #ffffff;
+      border: 1px solid #dce5e2;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
 
-ul {
-  margin: 0;
-  padding-left: 20px;
-}
+    .card h2 {
+      font-size: 18px;
+      color: #1e524b;
+      margin-bottom: 10px;
+    }
 
-li {
-  margin-bottom: 8px;
-}
+    .card ul {
+      padding-left: 20px;
+    }
 
-.tip-box {
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: var(--accent-soft);
-  border: 1px solid #c5e0dc;
-  font-size: 14px;
-}
+    .card li {
+      margin-bottom: 7px;
+    }
 
-.alert-box {
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-border);
-  font-size: 14px;
-}
+    .quote {
+      margin-top: 10px;
+      background: #edf6f4;
+      border-left: 4px solid #2b6f65;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: #18443e;
+    }
 
-.breath-box {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
+    .case-num {
+      display: inline-block;
+      background: #e6f2ef;
+      color: #1e524b;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
 
-.action-btn {
-  background: var(--accent);
-  color: #fff;
-  border: 0;
-  border-radius: 10px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
+    .case-q {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #3d4d4a;
+      background: #f7faf9;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
 
-.timer-text {
-  font-weight: 600;
-  color: var(--accent);
-}
+    .answer-btn {
+      margin-top: 12px;
+      background: #edf6f4;
+      border: 1px solid #b8d8d2;
+      color: #1e524b;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-footer {
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 24px;
-}
+    .answer-btn:hover {
+      background: #dfeee9;
+    }
 
-<nav class="tabs" aria-label="Разделы памятки">
-  <button class="tab-btn active" data-tab="signals">Сигналы усталости</button>
-  <button class="tab-btn" data-tab="first-aid">Помощь за 2 минуты</button>
-  <button class="tab-btn" data-tab="habits">Опора каждый день</button>
-  <button class="tab-btn" data-tab="help">Куда обратиться</button>
-</nav>
+    .answer-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #f6faf9;
+      border-left: 4px solid #2b6f65;
+      border-radius: 8px;
+      font-size: 14px;
+    }
 
-<section id="signals" class="card active">
-  <h2>Когда пора сбавить темп</h2>
-  <ul>
-    <li>Постоянное чувство разбитости даже после сна.</li>
-    <li>Трудно сосредоточиться на простых задачах, текст «плывёт».</li>
-    <li>Раздражительность, слёзы или ощущение, что «ничего не успеваю».</li>
-    <li>Желание отменить все встречи и закрыться от всех.</li>
-  </ul>
-  <div class="tip-box">
-    <strong>Важно:</strong> временная тревога перед контрольной или ОГЭ — нормальная реакция организма, а не повод считать себя «слабой».
+    .answer-box.open {
+      display: block;
+    }
+
+    .answer-box ul {
+      margin-top: 6px;
+      padding-left: 18px;
+    }
+
+    .help-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #2b6f65;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 12px 18px;
+      border-radius: 12px;
+    }
+
+    .phone-link.secondary {
+      background: #1e524b;
+    }
+
+    .phone-link.danger {
+      background: #b83b3b;
+      margin-top: 10px;
+    }
+
+    .emergency {
+      background: #fff3f3;
+      border: 1px solid #efb8b8;
+      color: #6d1d1d;
+    }
+
+    .emergency p {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-link {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-label">Памятка школьнику</div>
+      <h1>Что делать, если тебя уговаривают попробовать наркотик или ты переживаешь за друга</h1>
+      <p>Короткие шаги, фразы для разговора и контакты помощи.</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-panel="memo">Памятка</button>
+      <button class="tab-btn" data-panel="cases">Ситуации</button>
+      <button class="tab-btn" data-panel="contacts">Куда обратиться</button>
+    </nav>
+
+    <main id="memo" class="panel active">
+      <section class="card">
+        <h2>Если на тебя давят</h2>
+        <ul>
+          <li>Скажи коротко: «Нет, я не буду».</li>
+          <li>Если уговоры продолжаются, уйди туда, где безопасно.</li>
+          <li>Позвони взрослому, которому доверяешь.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Если ты переживаешь за друга</h2>
+        <ul>
+          <li>Предложи поговорить наедине:</li>
+          <li>Если друг может быть в опасности, сразу позови взрослого.</li>
+        </ul>
+        <div class="quote">«Я переживаю за тебя. Давай найдём взрослого, которому ты доверяешь».</div>
+      </section>
+
+      <section class="card">
+        <h2>Если о ком-то пишут в общем чате</h2>
+        <ul>
+          <li>Не пересылай слухи, фото и личные сообщения.</li>
+          <li>Если есть повод для тревоги, расскажи доверенному взрослому наедине.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Как начать разговор</h2>
+        <div class="quote">«Мне нужна помощь. Можно поговорить наедине?»</div>
+        <ul style="margin-top: 10px;">
+          <li>Обратись к родителю, школьному психологу, классному руководителю или другому взрослому, которому доверяешь.</li>
+          <li>Если разговор не помог, обратись к другому взрослому.</li>
+        </ul>
+      </section>
+    </main>
+
+    <main id="cases" class="panel">
+      <section class="card">
+        <div class="case-num">Карточка 1 · Давление в компании</div>
+        <p>После встречи один из знакомых предлагает школьнику попробовать наркотик. Школьник отказывается, но знакомый продолжает уговаривать его при друзьях.</p>
+        <div class="case-q">Как герой может закончить разговор и к кому обратиться после ухода?</div>
+        <button class="answer-btn" type="button">Показать ответ: что ещё должен сделать герой</button>
+        <div class="answer-box">
+          <ul>
+            <li>Не вступать в спор и не оправдываться — коротко повторить: «Нет, я не буду».</li>
+            <li>Сразу уйти из компании туда, где безопасно и есть другие люди.</li>
+            <li>После ухода позвонить или подойти к родителю, классному руководителю, школьному психологу или другому взрослому, которому доверяешь.</li>
+            <li>Если разговор не помог — обратиться к другому взрослому.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="case-num">Карточка 2 · Друг просит помочь</div>
+        <p>Друг рассказал школьнику о неприятной встрече. Он хочет поговорить со взрослым, но пока боится обратиться к родителям.</p>
+        <div class="case-q">Кого они могут выбрать и как попросить о разговоре?</div>
+        <button class="answer-btn" type="button">Показать ответ: что ещё должен сделать герой</button>
+        <div class="answer-box">
+          <ul>
+            <li>Выбрать другого взрослого, которому друг доверяет: школьного психолога, классного руководителя или старшего родственника.</li>
+            <li>Поддержать друга фразой: «Я переживаю за тебя. Давай найдём взрослого, которому ты доверяешь».</li>
+            <li>Начать разговор со взрослым так: «Мне нужна помощь. Можно поговорить наедине?»</li>
+            <li>Если друг может быть в опасности — сразу позвать взрослого.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="case-num">Карточка 3 · Слух в классном чате</div>
+        <p>В чате пересылают сообщение о том, что одноклассника уговаривали попробовать наркотик. Автор сообщения называет его имя.</p>
+        <div class="case-q">Что сделать с сообщением и как обсудить тревогу, если она сохранилась?</div>
+        <button class="answer-btn" type="button">Показать ответ: что ещё должен сделать герой</button>
+        <div class="answer-box">
+          <ul>
+            <li>Не пересылать это сообщение дальше, не распространять слухи, фото или личные переписки.</li>
+            <li>Не устраивать обсуждение имени одноклассника в общем чате.</li>
+            <li>Если тревога сохранилась или есть повод для беспокойства — рассказать доверенному взрослому наедине (родителю, классному руководителю или школьному психологу).</li>
+            <li>Попросить о разговоре: «Мне нужна помощь. Можно поговорить наедине?»</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Вопросы для обсуждения</h2>
+        <p>Прочитайте карточку. Назовите первое действие героя и предложите фразу, с которой он может обратиться за поддержкой. Обсудите, какие подробности стоит сообщить доверенному взрослому наедине.</p>
+      </section>
+    </main>
+
+    <main id="contacts" class="panel">
+      <section class="card">
+        <h2>Куда обратиться</h2>
+        <p><strong>Детский телефон доверия:</strong> бесплатный и анонимный звонок с любого телефона.</p>
+        <div class="help-grid">
+          <a class="phone-link" href="tel:88002000122">Позвонить 8 800 2000 122</a>
+          <a class="phone-link secondary" href="tel:124">С мобильного: 124</a>
+        </div>
+      </section>
+
+      <section class="card emergency">
+        <p>При угрозе жизни сразу позови взрослого и звони 112.</p>
+        <a class="phone-link danger" href="tel:112">Позвонить 112</a>
+      </section>
+    </main>
   </div>
-</section>
 
-<section id="first-aid" class="card">
-  <h2>Быстрый сброс напряжения</h2>
-  <ul>
-    <li><strong>Техника 5-4-3-2-1:</strong> назови про себя 5 предметов вокруг, 4 ощущения от тела, 3 звука, 2 запаха и 1 вкус.</li>
-    <li><strong>Холодная вода:</strong> умойся прохладной водой или подержи стакан в руках.</li>
-    <li><strong>Дыхание 4-4-4:</strong> вдох на 4 счёта, пауза 4, выдох на 4.</li>
-  </ul>
-  <div class="breath-box">
-    <button class="action-btn" id="breathBtn" type="button">Запустить подсказку дыхания</button>
-    <span class="timer-text" id="breathStatus">Готово к запуску</span>
-  </div>
-</section>
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
 
-<section id="habits" class="card">
-  <h2>Базовый минимум на каждый день</h2>
-  <ul>
-    <li><strong>Сон:</strong> старайся ложиться в одно и то же время, телефон — за 30 минут до сна.</li>
-    <li><strong>Дробление задач:</strong> вместо «сделать весь вариант» — «разобрать 3 задания».</li><li><strong>Перерывы:</strong> 40–50 минут работы, затем 10 минут без экрана.</li>
-    <li><strong>Границы:</strong> один вечер в неделю без учёбы и новостей.</li>
-  </ul>
-  <div class="tip-box">
-    <strong>Правило «достаточно хорошо»:</strong> не каждый этап нужно делать идеально на старте — важнее довести до результата.
-  </div>
-</section>
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.panel;
+        tabs.forEach((t) => t.classList.toggle('active', t === tab));
+        panels.forEach((p) => p.classList.toggle('active', p.id === id));
+      });
+    });
 
-<section id="help" class="card">
-  <h2>Если не справляешься в одиночку</h2>
-  <ul>
-    <li>Поговори с человеком, которому доверяешь: родителем, старшим другом, классным руководителем или школьным психологом.</li>
-    <li>Если нужен анонимный разговор — в России работает бесплатный телефон доверия для детей и подростков: <strong>8-800-2000-122</strong>.</li>
-  </ul>
-  <div class="alert-box">
-    Если мысли о самоповреждении или безысходности становятся частыми — не оставайся с этим одна, сразу обратись к взрослым или в экстренную службу помощи.
-  </div>
-</section>
-
-<footer>
-  Учебная памятка · Версия для просмотра со смартфона
-</footer>
+    const answerBtns = document.querySelectorAll('.answer-btn');
+    answerBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = btn.nextElementSibling;
+        const isOpen = box.classList.toggle('open');
+        btn.textContent = isOpen
+          ? 'Скрыть ответ'
+          : 'Показать ответ: что ещё должен сделать герой';
+      });
+    });
+  </script>
+</body>
+</html>
