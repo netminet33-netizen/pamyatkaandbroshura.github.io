@@ -1,0 +1,208 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+header {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 22px;
+  margin-bottom: 16px;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+section.card {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 14px;
+}
+
+section.card.active {
+  display: block;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.tip-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border: 1px solid #c5e0dc;
+  font-size: 14px;
+}
+
+.alert-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  font-size: 14px;
+}
+
+.breath-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.action-btn {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.timer-text {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 24px;
+}
+
+<nav class="tabs" aria-label="Разделы памятки">
+  <button class="tab-btn active" data-tab="signals">Сигналы усталости</button>
+  <button class="tab-btn" data-tab="first-aid">Помощь за 2 минуты</button>
+  <button class="tab-btn" data-tab="habits">Опора каждый день</button>
+  <button class="tab-btn" data-tab="help">Куда обратиться</button>
+</nav>
+
+<section id="signals" class="card active">
+  <h2>Когда пора сбавить темп</h2>
+  <ul>
+    <li>Постоянное чувство разбитости даже после сна.</li>
+    <li>Трудно сосредоточиться на простых задачах, текст «плывёт».</li>
+    <li>Раздражительность, слёзы или ощущение, что «ничего не успеваю».</li>
+    <li>Желание отменить все встречи и закрыться от всех.</li>
+  </ul>
+  <div class="tip-box">
+    <strong>Важно:</strong> временная тревога перед контрольной или ОГЭ — нормальная реакция организма, а не повод считать себя «слабой».
+  </div>
+</section>
+
+<section id="first-aid" class="card">
+  <h2>Быстрый сброс напряжения</h2>
+  <ul>
+    <li><strong>Техника 5-4-3-2-1:</strong> назови про себя 5 предметов вокруг, 4 ощущения от тела, 3 звука, 2 запаха и 1 вкус.</li>
+    <li><strong>Холодная вода:</strong> умойся прохладной водой или подержи стакан в руках.</li>
+    <li><strong>Дыхание 4-4-4:</strong> вдох на 4 счёта, пауза 4, выдох на 4.</li>
+  </ul>
+  <div class="breath-box">
+    <button class="action-btn" id="breathBtn" type="button">Запустить подсказку дыхания</button>
+    <span class="timer-text" id="breathStatus">Готово к запуску</span>
+  </div>
+</section>
+
+<section id="habits" class="card">
+  <h2>Базовый минимум на каждый день</h2>
+  <ul>
+    <li><strong>Сон:</strong> старайся ложиться в одно и то же время, телефон — за 30 минут до сна.</li>
+    <li><strong>Дробление задач:</strong> вместо «сделать весь вариант» — «разобрать 3 задания».</li><li><strong>Перерывы:</strong> 40–50 минут работы, затем 10 минут без экрана.</li>
+    <li><strong>Границы:</strong> один вечер в неделю без учёбы и новостей.</li>
+  </ul>
+  <div class="tip-box">
+    <strong>Правило «достаточно хорошо»:</strong> не каждый этап нужно делать идеально на старте — важнее довести до результата.
+  </div>
+</section>
+
+<section id="help" class="card">
+  <h2>Если не справляешься в одиночку</h2>
+  <ul>
+    <li>Поговори с человеком, которому доверяешь: родителем, старшим другом, классным руководителем или школьным психологом.</li>
+    <li>Если нужен анонимный разговор — в России работает бесплатный телефон доверия для детей и подростков: <strong>8-800-2000-122</strong>.</li>
+  </ul>
+  <div class="alert-box">
+    Если мысли о самоповреждении или безысходности становятся частыми — не оставайся с этим одна, сразу обратись к взрослым или в экстренную службу помощи.
+  </div>
+</section>
+
+<footer>
+  Учебная памятка · Версия для просмотра со смартфона
+</footer>
